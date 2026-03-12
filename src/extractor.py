@@ -128,8 +128,8 @@ def extract_all(folder_path: str) -> list[dict]:
     if not path.is_dir():
         print(f"אזהרה: התיקייה {folder_path} לא נמצאה.")
         return []
-    for file_path in path.iterdir():
-        if file_path.suffix.lower() in ['.jpg', '.jpeg', '.png']:
+    for file_path in path.rglob('*'):
+        if file_path.is_file() and file_path.suffix.lower() in ['.jpg', '.jpeg', '.png']:
             data = extract_metadata(str(file_path))
             results.append(data)
 
