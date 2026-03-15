@@ -16,7 +16,7 @@ def extract_metadata(image_path: str) -> dict:
     מחזיר: מילון עם המידע, לדוגמה:
     {
         "filename": "IMG_001.jpg",
-        "datetime": "2025-01-12 08:30:00",    # str או None אם אין
+        "datetime": "2[..](..)025-01-12 08:30:00",    # str או None אם אין
         "latitude": 32.0853,                   # float או None אם אין GPS
         "longitude": 34.7818,                  # float או None אם אין GPS
         "camera_make": "Samsung",              # str או None

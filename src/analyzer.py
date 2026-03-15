@@ -5,7 +5,7 @@ def analyze(images_data: list[dict]) -> dict:
          "unique_cameras":set(),
          "date_range":{"start": None, "end": None},
          "insights":[] }
-    dates = []
+    dates = [img.get('datetime') for img in images_data if img.get('datetime')]
     for img in images_data:
         if img.get('has_gps') is True:
            res ["images_with_gps"] += 1
@@ -13,10 +13,12 @@ def analyze(images_data: list[dict]) -> dict:
         make = img.get('camera_make')
         model = img.get('camera_model')
         res["unique_cameras"].add(f"{make}{model}")
-
-        dates .append(img.get('datetime'))
-    res["date_range"]["start"] = min(d for d in dates if d is not None)
-    res["date_range"]["end"] = max(d for d in dates if d is not None)
+    if dates:
+        res["date_range"]["start"] = min(d for d in dates if d is not None)
+        res["date_range"]["end"] = max(d for d in dates if d is not None)
+    else:
+        res["date_range"]["start"] = "אין נתוני תאריך"
+        res["date_range"]["end"] = "אין נתוני תאריך"
     insights = []
     if len (res["unique_cameras"]) > 1:
         insights.append(f"מכשירים שונים{len(res["unique_cameras"])}נמצאו")
