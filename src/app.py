@@ -1,9 +1,9 @@
 from flask import Flask,  request
-from extractor import extract_all
-from map_view import create_map
-from timeline import create_timeline
-from analyzer import analyze
-from report import create_report
+from src.extractor import extract_all
+from src.map_view import create_map
+from src.timeline import create_timeline
+from src.analyzer import analyze
+from src.report import create_report
 
 app = Flask(__name__)
 @app.route('/')

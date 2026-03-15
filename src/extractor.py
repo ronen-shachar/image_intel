@@ -134,4 +134,4 @@ def extract_all(folder_path: str) -> list[dict]:
             results.append(data)
 
     return results
-print(extract_all ( r'C:\Users\esti7\PycharmProjects\PythonProject\image-intel\image_intel\images'))
+# print(extract_all ( r'C:\Users\esti7\PycharmProjects\PythonProject\image-intel\image_intel\images'))

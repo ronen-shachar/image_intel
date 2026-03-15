@@ -1,4 +1,4 @@
-from extractor import extract_all
+from src.extractor import extract_all
 def analyze(images_data: list[dict]) -> dict:
     res ={ "total_images":len(images_data),
          "images_with_gps":0,
@@ -29,4 +29,4 @@ def analyze(images_data: list[dict]) -> dict:
     return res
 
 m = extract_all(r'C:\Users\esti7\PycharmProjects\PythonProject\image-intel\image_intel\images')
-print('analyze!111!',analyze(m))
+# print('analyze!111!',analyze(m))

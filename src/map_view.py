@@ -43,4 +43,4 @@ if __name__ == "__main__":
     map_html = create_map(data)
     with open("test_map.html", "w", encoding="utf-8") as f:
         f.write(map_html)
-    print("המפה נוצרה! פתחי את הקובץ test_map.html בדפדפן.")
+    # print("המפה נוצרה! פתחי את הקובץ test_map.html בדפדפן.")
