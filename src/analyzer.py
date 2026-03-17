@@ -24,7 +24,7 @@ def analyze(images_data: list[dict]) -> dict:
         insights.append(f"מכשירים שונים{len(res["unique_cameras"])}נמצאו")
     if res["images_with_gps"] >0:
         insights.append(f"קיימים נתוני מיקום עבור{res["images_with_gps"]}תמונות")
-    res["insights"].append(str(insights))
+    res["insights"]= insights
     res["unique_cameras"] = list(res["unique_cameras"])
     return res
 

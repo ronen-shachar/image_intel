@@ -13,7 +13,7 @@ extractor.py - שליפת EXIF מתמונות
 
 
 def has_gps(data: dict):
-    if "GPSInfo" in data:
+    if "GPSInfo" in data and len(data["GPSInfo"]) > 0:
         return True
     return False
 
@@ -42,8 +42,8 @@ def latitude(data: dict):
 
     gps_info = data["GPSInfo"]
     # מפתח 2 הוא Latitude, מפתח 1 הוא Ref
-    lat_values = gps_info.get(2)
-    lat_ref = gps_info.get(1)
+    lat_values = gps_info.get(2)or gps_info.get("GPSLatitude")
+    lat_ref = gps_info.get(1)or gps_info.get("GPSLatitudeRef")
 
     if not lat_values or not lat_ref:
         return None
@@ -55,13 +55,14 @@ def latitude(data: dict):
 
 
 def longitude(data: dict):
+    # print(f"DEBUG: checking GPSInfo in data: {'GPSInfo' in data}")  # הדפסת בדיקה
     if "GPSInfo" not in data:
         return None
 
     gps_info = data["GPSInfo"]
     # מפתח 4 הוא Longitude, מפתח 3 הוא Ref
-    lon_values = gps_info.get(4)
-    lon_ref = gps_info.get(3)
+    lon_values = gps_info.get(4)or gps_info.get("GPSLongitude")
+    lon_ref = gps_info.get(3)or gps_info.get("GPSLongitudeRef")
 
     if not lon_values or not lon_ref:
         return None
@@ -71,10 +72,11 @@ def longitude(data: dict):
         lon_decimal = -lon_decimal
     return lon_decimal
 
-def datatime(data: dict):
+def datetime(data: dict):
     if "DateTime" not in data:
         return None
-    return data.get("DateTime")
+    dt = data.get("DateTimeOriginal") or data.get("DateTimeDigitized") or data.get("DateTime")
+    return str(dt).strip('\x00').strip() if dt else None
 
 def camera_make(data: dict):
     make = data.get("Make")
@@ -82,7 +84,7 @@ def camera_make(data: dict):
 
 
 def camera_model(data: dict):
-     model = data.get('Make')
+     model = data.get('Model')
      return model.strip('\x00').strip() if model else None
 def extract_metadata(image_path):
     path = Path(image_path)
@@ -109,11 +111,9 @@ def extract_metadata(image_path):
         tag = TAGS.get(tag_id, tag_id)
         data[tag] = value
 
-    # תיקון: הוסר print(data) שהיה כאן - הדפיס את כל ה-EXIF הגולמי על כל תמונה
-
     exif_dict = {
         "filename": path.name,
-        "datetime": datatime(data),
+        "datetime": datetime(data),
         "latitude": latitude(data),
         "longitude": longitude(data),
         "camera_make": camera_make(data),
